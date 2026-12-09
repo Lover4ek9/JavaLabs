@@ -1,5 +1,5 @@
 package org.example;
 
-interface Lexeme {
+interface TextElement {
     String value();
 }

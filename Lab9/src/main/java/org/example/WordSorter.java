@@ -10,8 +10,8 @@ class WordSorter {
         List<Word> words = new ArrayList<>();
         for (Paragraph paragraph : paragraphs) {
             for (Sentence sentence : paragraph.sentences()) {
-                for (Lexeme lexeme : sentence.lexemes()) {
-                    if (lexeme instanceof Word word) {
+                for (TextElement element : sentence.elements()) {
+                    if (element instanceof Word word) {
                         words.add(word);
                     }
                 }

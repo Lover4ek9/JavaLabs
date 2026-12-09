@@ -21,26 +21,26 @@ class TextParser {
 
     private Paragraph parseParagraph(String text) {
         List<Sentence> sentences = new ArrayList<>();
-        List<Lexeme> lexemes = new ArrayList<>();
+        List<TextElement> elements = new ArrayList<>();
         Matcher matcher = TOKEN.matcher(text);
 
         while (matcher.find()) {
             String token = matcher.group();
             if (Character.isLetter(token.charAt(0))) {
-                lexemes.add(new Word(token));
+                elements.add(new Word(token));
             } else if (Character.isDigit(token.charAt(0))) {
-                lexemes.add(new NumberLexeme(token));
+                elements.add(new NumberTextElement(token));
             } else {
                 Punctuation punctuation = new Punctuation(token);
-                lexemes.add(punctuation);
+                elements.add(punctuation);
                 if (punctuation.endsSentence()) {
-                    sentences.add(new Sentence(lexemes));
-                    lexemes = new ArrayList<>();
+                    sentences.add(new Sentence(elements));
+                    elements = new ArrayList<>();
                 }
             }
         }
-        if (!lexemes.isEmpty()) {
-            sentences.add(new Sentence(lexemes));
+        if (!elements.isEmpty()) {
+            sentences.add(new Sentence(elements));
         }
         return new Paragraph(sentences);
     }

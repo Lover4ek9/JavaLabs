@@ -15,8 +15,8 @@ class TextProcessingTest {
         List<Paragraph> paragraphs = new TextParser().parse(text);
         assertEquals(2, paragraphs.size());
         assertEquals(2, paragraphs.get(0).sentences().size());
-        assertEquals(new Punctuation(","), paragraphs.get(1).sentences().get(0).lexemes().get(2));
-        assertEquals(new NumberLexeme("21"), paragraphs.get(1).sentences().getLast().lexemes().getFirst());
+        assertEquals(new Punctuation(","), paragraphs.get(1).sentences().get(0).elements().get(2));
+        assertEquals(new NumberTextElement("21"), paragraphs.get(1).sentences().getLast().elements().getFirst());
     }
 
     @Test

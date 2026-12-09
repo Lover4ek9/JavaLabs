@@ -3,7 +3,7 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
-final class Word implements Lexeme {
+final class Word implements TextElement {
     private final String value;
     private final List<Symbol> symbols = new ArrayList<>();
 
