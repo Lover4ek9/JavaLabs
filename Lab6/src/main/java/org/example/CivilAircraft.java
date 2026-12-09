@@ -45,7 +45,7 @@ public class CivilAircraft implements Aircraft {
         }
         fuel -= fuelNeeded;
         System.out.println(name + ": выполнен рейс, пассажиров " + passengers + ", осталось топлива " + fuel + " л");
-        passengers = 0; // После рейса пассажиры высаживаются.
+        passengers = 0;
     }
 
     @Override
