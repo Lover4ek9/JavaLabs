@@ -3,6 +3,7 @@ package org.example;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -11,6 +12,25 @@ class TextProcessorTest {
     private static final String TEXT = "зайчик зайчик побегайчик зайчик белый зайчик";
     private final TextProcessor stringProcessor = new StringTextProcessor();
     private final TextProcessor streamProcessor = new StreamTextProcessor();
+
+    @Test
+    void findsConsonantsInAtMostTwoWords() {
+        List<Character> expected = List.of('б', 'г', 'л', 'п');
+        assertEquals(expected, stringProcessor.findConsonants(TEXT));
+        assertEquals(expected, streamProcessor.findConsonants(TEXT));
+        assertEquals(List.of('к'), stringProcessor.findConsonants("ккк к"));
+        assertEquals(List.of('к'), streamProcessor.findConsonants("ккк к"));
+    }
+
+    @Test
+    void shiftsWordsAndPreservesPunctuation() {
+        String sentence = "зайчик зайчик побегайчик побежал домой, прыгнул, скокнул и сальтуху сделал!?";
+        String expected = "сделал зайчик зайчик побегайчик побежал, домой, прыгнул скокнул и сальтуху!?";
+        assertEquals(expected, stringProcessor.shiftWords(sentence));
+        assertEquals(expected, streamProcessor.shiftWords(sentence));
+        assertEquals("зайчик!", stringProcessor.shiftWords("зайчик!"));
+        assertEquals("зайчик!", streamProcessor.shiftWords("зайчик!"));
+    }
 
     @Test
     void countsWords() {
