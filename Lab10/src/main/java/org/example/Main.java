@@ -1,7 +1,6 @@
 package org.example;
 
 import java.io.IOException;
-import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -15,8 +14,6 @@ public class Main {
             System.out.println("Числа: " + numbers);
             System.out.println("Сумма: " + service.sum(numbers));
             System.out.println("Среднее значение: " + service.average(numbers));
-        } catch (NoSuchFileException e) {
-            System.out.println("Файл не найден: " + path);
         } catch (IOException e) {
             System.out.println("Ошибка чтения файла: " + e.getMessage());
         } catch (InvalidNumberException e) {

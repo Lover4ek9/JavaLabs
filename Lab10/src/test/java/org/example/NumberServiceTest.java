@@ -60,7 +60,10 @@ class NumberServiceTest {
 
     @Test
     void reportsMissingFile() {
-        assertThrows(NoSuchFileException.class, () -> service.readNumbers(Path.of("missing-numbers.txt")));
+        InvalidNumberException error = assertThrows(InvalidNumberException.class,
+                () -> service.readNumbers(Path.of("missing-numbers.txt")));
+        assertInstanceOf(NoSuchFileException.class, error.getCause());
+        assertTrue(error.getMessage().contains("missing-numbers.txt"));
         assertThrows(InvalidNumberException.class, () -> service.average(List.of()));
     }
 }

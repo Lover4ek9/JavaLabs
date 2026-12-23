@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -14,6 +15,16 @@ import java.util.Locale;
 
 public class NumberService {
     public List<Double> readNumbers(Path path) throws IOException, InvalidNumberException {
+        try {
+            return readFileNumbers(path);
+        } catch (NoSuchFileException e) {
+            throw new InvalidNumberException("Файл не найден: " + path, e);
+        } catch (OutOfMemoryError e) {
+            throw new InvalidNumberException("Недостаточно памяти для обработки файла", e);
+        }
+    }
+
+    private List<Double> readFileNumbers(Path path) throws IOException, InvalidNumberException {
         List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);
         if (lines.isEmpty()) {
             throw new InvalidNumberException("Файл пуст");
